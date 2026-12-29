@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="./icone-192.png">
+  <title>BLINDNESS SECTOR</title>
+  <meta name="theme-color" content="#030404">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icone-192.png">
+  <script type="module" crossorigin src="./assets/index-CN4PKsEw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B0ElQLzX.css">
+</head>
+<body>
+  <!-- premier geste : il ouvre le son (les navigateurs l'exigent) et lance l'ouverture -->
+  <div id="liaison" hidden>
+    <!-- coordonnées en pixels de l'image 1920 × 1080 (scripts/blender/poste.py), mise à l'échelle dans ui/liaison.ts -->
+    <div class="poste">
+      <img class="decor" alt="">
+      <canvas class="dalle" role="img" aria-label="Blindness Sector"></canvas>
+      <i class="voyant" style="left:1335px"></i><i class="voyant" style="left:1397px"></i><i class="voyant" style="left:1459px"></i><i class="voyant" style="left:1521px"></i><i class="voyant porteuse" style="left:1583px"></i>
+      <button type="button" aria-describedby="liaison-aide"><span>ÉTABLIR LA LIAISON</span></button>
+    </div>
+    <p id="liaison-aide" class="lecteur">Touche Entrée. Casque recommandé, micro demandé pour la radio.</p>
+  </div>
+
+  <div id="cine" hidden>
+    <div class="noir"></div>
+    <pre class="tele"></pre>
+    <pre class="crt" hidden></pre>
+    <canvas class="vitre" hidden></canvas>
+    <p class="info"></p>
+    <canvas class="onde" hidden></canvas>
+    <p class="passer"><span class="pc">[Échap] passer</span><span class="tel">Toucher pour passer</span></p>
+  </div>
+
+  <form id="lobby" autocomplete="off" hidden>
+    <header class="marque">
+      <img class="oeil" id="logo" alt="" width="1200" height="624">
+      <h1><img id="logo-titre" alt="BLINDNESS SECTOR" width="1400" height="485"></h1>
+      <p class="devise">L'Astronaute a les yeux. L'Opérateur a la carte.</p>
+    </header>
+
+    <nav class="menu">
+      <button type="button" data-p="nouvelle" class="actif">NOUVELLE MISSION</button>
+      <button type="button" data-p="reprendre">REPRENDRE</button>
+      <button type="button" data-p="rejoindre">REJOINDRE</button>
+      <button type="button" data-p="reglages">RÉGLAGES</button>
+      <button type="button" data-p="bo">BANDE ORIGINALE</button>
+      <button type="button" data-p="credits">CRÉDITS</button>
+    </nav>
+
+    <div class="console">
+      <fieldset class="roles">
+        <legend>Votre poste</legend>
+        <label><input type="radio" name="role" value="acteur" checked><span><b>ASTRONAUTE</b>Dans la station. Vous voyez, vous décrivez, vous agissez.</span></label>
+        <label><input type="radio" name="role" value="operateur"><span><b>OPÉRATEUR</b>Au sol. Vous avez les plans, les manuels, les commandes.</span></label>
+      </fieldset>
+
+      <section data-panneau="nouvelle">
+        <label class="coche" id="passer" hidden><input type="checkbox" name="passer"> Passer la certification (déjà obtenue)</label>
+        <p class="note">Vous hébergez la partie. Votre coéquipier rejoint avec le code de liaison qui s'affichera.</p>
+        <p class="note tel alerte">Sur téléphone, la partie s'arrête pour vous deux dès que vous changez d'application ou verrouillez l'écran. Créez plutôt la salle sur un PC, et rejoignez-la d'ici.</p>
+        <button type="submit" name="mode" value="creer">CRÉER LA SALLE</button>
+      </section>
+
+      <section data-panneau="reprendre" hidden>
+        <div id="sauvegardes" class="sauvegardes"></div>
+        <label class="champ">Ou coller un code de sauvegarde <input name="code" maxlength="40" placeholder="KESTREL-XXXXXX-XXXXXX-XXXXXX" autocapitalize="characters" spellcheck="false"></label>
+        <p class="note">Vous hébergez la partie au poste choisi (les rôles peuvent changer). Votre coéquipier rejoint avec le code de liaison.</p>
+        <button type="submit" name="mode" value="reprendre">REPRENDRE LA MISSION</button>
+      </section>
+
+      <section data-panneau="rejoindre" hidden>
+        <label class="champ">Code donné par votre coéquipier <input name="salle" maxlength="6" placeholder="ABCDEF" autocapitalize="characters" spellcheck="false"></label>
+        <p class="note">Vous prendrez le poste resté libre.</p>
+        <p class="note tel" id="aide-iphone" hidden>iPhone : pour jouer en plein écran, touchez Partager puis « Sur l'écran d'accueil », et lancez le jeu depuis son icône.</p>
+        <button type="submit" name="mode" value="rejoindre">REJOINDRE</button>
+      </section>
+
+      <section data-panneau="reglages" hidden>
+        <label class="ligne">VOLUME GÉNÉRAL <input type="range" id="titre-volume" min="0" max="1" step="0.05"></label>
+        <label class="coche"><input type="checkbox" name="daltonien"> Mode daltonien (motifs sur les câbles)</label>
+        <p class="note">Tous les réglages (sons, radio, luminosité, <span class="pc">souris, résolution) : touche Échap en jeu.</span><span class="tel">regard, résolution) : roue dentée en jeu.</span></p>
+      </section>
+
+      <section data-panneau="bo" hidden>
+        <div id="bo" class="bo"></div>
+        <p class="note">Les musiques du jeu, dans l'ordre de la mission. Cliquez une piste ; la suivante enchaîne.</p>
+      </section>
+
+      <section data-panneau="credits" hidden>
+        <p class="credits">Une production <b>FAW</b><br>French At Work</p>
+        <p class="note">Géométrie, textures et bruitages de secours sont générés en code. Voix enregistrées et sons de la station générés avec ElevenLabs.</p>
+        <button type="button" id="revoir">REVOIR L'OUVERTURE</button>
+      </section>
+
+      <p class="erreur" id="erreur" role="alert"></p>
+    </div>
+
+    <footer class="pied"><span id="version"></span><span>Liaison orbitale · 2 postes</span></footer>
+  </form>
+
+  <div id="attente" hidden>
+    <p>CODE DE SALLE</p>
+    <strong id="attente-code"></strong>
+    <button type="button" id="copier">COPIER LE CODE</button>
+    <p id="attente-texte"></p>
+    <p id="attente-etat"></p>
+  </div>
+  <div id="salle"></div>
+  <div id="note-sauvegarde" hidden></div>
+  <div id="aide"></div>
+</body>
+</html>
